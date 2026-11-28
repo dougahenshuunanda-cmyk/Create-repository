@@ -1369,7 +1369,7 @@ function render(){
  L('fujiBody').setAttribute('fill',mix(c.fuji,d.fuji,q));L('hill').setAttribute('fill',mix(c.hill,d.hill,q));
  L('bld').style.transform=`translateX(-50%) translateY(${lerp(8,-38,q)}vh) scale(${lerp(1.25,.3,q)})`;
  
- {const pa=L('opva'),pb=L('opvb'),HF=.107;if(!window.OPENAUTO){const useB=p>=HF;pa.style.opacity=useB?0:1;pb.style.opacity=useB?1:0;if(pa.readyState>=1&&pa.duration){const t=Math.min(Math.max(p/HF,0),1);pa.currentTime=t*(pa.duration-.06);}if(pb.readyState>=1&&pb.duration){const t=Math.min(Math.max((p-HF)/(.214-HF),0),1);pb.currentTime=t*(pb.duration-.06);}}const zk=seg(p,.214,.252),z=zk*zk,tr=`scale(${1+z*12})`,fl=`brightness(${lerp(1,.1,z)}) saturate(${lerp(1,.5,z)})`;pa.style.transformOrigin='47% 52%';pb.style.transformOrigin='47% 52%';pa.style.transform=tr;pb.style.transform=tr;pa.style.filter=fl;pb.style.filter=fl;}
+ {const pa=L('opva'),pb=L('opvb'),HF=.107;if(!window.OPENAUTO){const useB=p>=HF;pa.style.opacity=useB?0:1;pb.style.opacity=useB?1:0;if(pa.readyState>=1&&pa.duration){const t=Math.min(Math.max(p/HF,0),1);pa.currentTime=t*(pa.duration-.06);}if(pb.readyState>=1&&pb.duration){const t=Math.min(Math.max((p-HF)/(.214-HF),0),1);pb.currentTime=t*(pb.duration-.06);}}const zk=seg(p,.214,.252),z=zk*zk,tr=`scale(${1+z*3.4})`,fl=`brightness(${lerp(1,.1,z)}) saturate(${lerp(1,.5,z)})`;pa.style.transformOrigin='47% 52%';pb.style.transformOrigin='47% 52%';pa.style.transform=tr;pb.style.transform=tr;pa.style.filter=fl;pb.style.filter=fl;}
  L('hfield').setAttribute('transform',`translate(0 ${lerp(150,0,q)})`);
  /* ABOUT：畑の中へ進み、一輪にアップ */
  const ab=(()=>{const K=[[.12,0],[.155,.08],[.172,.45],[.195,.52],[.212,.86],[.245,.95],[.25,1]];
