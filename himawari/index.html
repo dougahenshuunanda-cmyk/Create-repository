@@ -26,9 +26,13 @@ header.bar,#mcap,#mbadge{display:none!important}
 .stage{position:sticky;top:0;height:100vh;overflow:hidden;background:#000;perspective:1200px}
 .layer{position:absolute;inset:0;opacity:0;will-change:opacity,transform}
 .layer>img{width:100%;height:100%;object-fit:cover}
-.heroWhisper{position:absolute;left:50%;bottom:9%;transform:translate(-50%,8px);z-index:5;color:#fffdf6;text-align:center;opacity:0;pointer-events:none;font-weight:800;font-size:clamp(22px,4.4vw,44px);letter-spacing:.06em;line-height:1.5;white-space:normal;text-shadow:0 2px 16px rgba(0,0,0,.45),0 1px 3px rgba(0,0,0,.4)}
-.heroName{position:absolute;left:50%;bottom:calc(9% + 2.6em);transform:translate(-50%,8px);z-index:5;color:#fffdf6;text-align:center;opacity:0;pointer-events:none;font-weight:900;font-size:clamp(22px,4vw,40px);letter-spacing:.14em;line-height:1.4;white-space:nowrap;text-shadow:0 2px 16px rgba(0,0,0,.45),0 1px 3px rgba(0,0,0,.4)}
-.heroName span{color:#f6b90a}
+.heroBigBg{position:absolute;left:50%;top:47%;transform:translate(-50%,-50%);z-index:4;width:min(1400px,120vw);height:min(760px,80vh);background:radial-gradient(ellipse 50% 42% at 50% 50%,rgba(10,12,8,.46) 0%,rgba(10,12,8,.30) 42%,rgba(10,12,8,0) 72%);opacity:0;pointer-events:none;transition:background .3s}
+.heroBigBg.warm{background:radial-gradient(ellipse 50% 42% at 50% 50%,rgba(255,176,60,.5) 0%,rgba(230,130,30,.32) 46%,rgba(230,130,30,0) 76%)}
+.heroBig{position:absolute;left:50%;top:47%;width:min(96vw,1200px);transform:translate(-50%,-50%) scale(.94);z-index:5;color:#fff;text-align:center;opacity:0;pointer-events:none;font-weight:900;font-size:clamp(22px,6.2vw,72px);letter-spacing:.05em;line-height:1.5;white-space:pre-line;text-shadow:0 0 2px rgba(0,0,0,.9),0 0 10px rgba(0,0,0,.85),0 4px 26px rgba(0,0,0,.65)}
+.heroBigBg.finale{width:min(1250px,92vw);height:min(520px,56vh);border-radius:50%;background:rgba(247,146,10,.92);filter:blur(68px)}
+.heroBig.finale{font-size:clamp(50px,12vw,138px);line-height:1.2}
+.heroBig.finale .label{display:block;font-size:.36em;font-weight:700;letter-spacing:.5em;text-indent:.5em;color:#fff;opacity:.85;margin-bottom:.45em}
+.heroBig.finale .brand{display:block;font-size:1.55em;font-weight:900;letter-spacing:.08em;color:#fff;-webkit-text-stroke:2px rgba(255,214,130,.9);text-shadow:0 4px 16px rgba(70,38,4,.4)}
 .gateBtn{position:absolute;left:50%;bottom:clamp(14px,3vh,28px);transform:translateX(-50%);z-index:23;font:900 clamp(18px,2.6vw,24px)/1 var(--font-display,sans-serif);color:#fff;background:#c4501e;border:none;border-radius:999px;padding:16px 28px;box-shadow:0 6px 18px rgba(0,0,0,.35);cursor:pointer}
 .gateBtn:focus-visible{outline:3px solid #f6b90a;outline-offset:3px}
 .gateBtn[hidden]{display:none}
@@ -192,8 +196,8 @@ footer{text-align:center;padding:36px 16px 44px;font-size:14px;color:var(--muted
       </svg>
       <img class="building" id="bld" alt="" style="display:none">
       <video id="opva" muted playsinline preload="auto" src="opening_a.mp4" aria-label="富士山からひまわり畑へ進む映像" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></video><video id="opvb" muted playsinline preload="auto" src="opening_b.mp4" aria-label="一輪のひまわりが咲く映像" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0"></video>
-      <div class="heroName" id="heroName">デイサービス<span>ひまわり</span></div>
-      <div class="heroWhisper" id="heroWhisper">陽だまりのような、<br>あたたかい毎日を。</div>
+      <div class="heroBigBg" id="heroBigBg"></div>
+      <div class="heroBig" id="heroBig"></div>
     </div>
     <!-- ABOUT：一輪のひまわりへ -->
     <div class="layer" id="L_flower"><canvas id="fieldCv" style="width:100%;height:100%;display:block"></canvas></div>
@@ -1458,7 +1462,25 @@ addEventListener('keydown',e=>{if(['ArrowDown','PageDown',' ','Spacebar'].includ
 addEventListener('scroll',render,{passive:true});
 {const rvEl=L('rv');rvEl.muted=true;rvEl.addEventListener('loadeddata',()=>{const q=rvEl.play();if(q&&q.then)q.then(()=>{rvEl.pause();render();}).catch(()=>render());else{rvEl.pause();render();}});}
 {const dvEl=L('dv');dvEl.muted=true;dvEl.addEventListener('loadeddata',()=>{const q=dvEl.play();if(q&&q.then)q.then(()=>{dvEl.pause();render();}).catch(()=>render());else{dvEl.pause();render();}});dvEl.addEventListener('seeked',()=>{});}
-if(!FIELD_STILL){let lastF=0;const loop=now=>{TM=now/1000;if(fieldOn&&now-lastF>42&&now-lastScrollT>150){lastF=now;drawField(fieldAb);}requestAnimationFrame(loop);};requestAnimationFrame(loop);}window.OPENAUTO=true;(function(){const pa=L('opva'),pb=L('opvb'),root=document.documentElement;const hw=L('heroWhisper'),hn=L('heroName');pa.addEventListener('timeupdate',()=>{if(!pa.duration)return;const f=pa.currentTime/pa.duration,vIn=Math.min(Math.max((f-.04)/.22,0),1),vOut=1-Math.min(Math.max((f-.82)/.14,0),1),v=Math.min(vIn,vOut),e=v*v*(3-2*v);hw.style.opacity=e;hw.style.transform=`translate(-50%,${8-e*8}px)`;if(hn){hn.style.opacity=e;hn.style.transform=`translate(-50%,${8-e*8}px)`;}});const UI=[];document.querySelectorAll('header.bar,.sign,#mcap,#heroCta,.dots,nav').forEach(e=>{UI.push([e,e.style.visibility]);e.style.visibility='hidden';});window.__restoreUI=()=>UI.forEach(([e,v])=>{e.style.visibility=v||'';});if(!pa||!pb){window.OPENAUTO=false;return;}root.style.overflow='hidden';const skip=()=>finish();function finish(){if(!window.OPENAUTO)return;window.OPENAUTO=false;try{pa.pause();pb.pause();}catch(e){}hw.style.opacity=0;if(hn)hn.style.opacity=0;root.style.overflow='';if(window.__restoreUI)window.__restoreUI();removeEventListener('wheel',skip);removeEventListener('keydown',skip);removeEventListener('touchstart',skip);const total=main.offsetHeight-innerHeight;dp=.214;window.scrollTo(0,main.offsetTop+total*rawFor(.214));render();}pa.addEventListener('ended',()=>{pa.style.opacity=0;pb.style.opacity=1;try{pb.currentTime=0;}catch(e){}const g=pb.play();if(g&&g.catch)g.catch(finish);});pb.addEventListener('ended',finish);window.scrollTo(0,0);pa.style.opacity=1;pb.style.opacity=0;try{pa.currentTime=0;}catch(e){}const g=pa.play();if(g&&g.catch)g.catch(finish);setTimeout(()=>{addEventListener('wheel',skip,{passive:true});addEventListener('keydown',skip);addEventListener('touchstart',skip,{passive:true});},400);setTimeout(()=>{if(window.OPENAUTO&&pa.paused&&pb.paused)finish();},2000);})();addEventListener('resize',render);render();
+if(!FIELD_STILL){let lastF=0;const loop=now=>{TM=now/1000;if(fieldOn&&now-lastF>42&&now-lastScrollT>150){lastF=now;drawField(fieldAb);}requestAnimationFrame(loop);};requestAnimationFrame(loop);}window.OPENAUTO=true;(function(){const pa=L('opva'),pb=L('opvb'),root=document.documentElement;const hb=L('heroBig'),hbg=L('heroBigBg');
+const easeT=v=>v*v*(3-2*v);
+const cardAt=(vid,phrases)=>{if(!vid.duration)return;const f=vid.currentTime/vid.duration;let ph0=null,op=0;
+ for(const ph of phrases){const[a,b,c,d]=ph.r;if(f>=a&&f<=d){ph0=ph;op=f<b?easeT((f-a)/(b-a)):f<c?1:easeT(1-(f-c)/(d-c));break;}}
+ if(ph0){const key=ph0.html||ph0.t;if(hb.dataset.k!==key){if(ph0.html)hb.innerHTML=ph0.html;else hb.textContent=ph0.t;hb.dataset.k=key;}
+  hb.style.opacity=op;hb.style.transform=`translate(-50%,-50%) scale(${.94+op*.06})`;hbg.style.opacity=op;
+  hb.className='heroBig'+(ph0.big?' '+ph0.big:'');hbg.className='heroBigBg'+(ph0.bg?' '+ph0.bg:'');}
+ else{hb.style.opacity=0;hbg.style.opacity=0;}};
+const PA_CARDS=[
+ {r:[.04,.13,.32,.42],t:'陽だまりのような、\nあたたかい毎日を。',bg:'warm'},
+ {r:[.55,.62,.80,.88],t:'富士山のふもと、\n富士吉田から。'}
+];
+const PB_CARDS=[
+ {r:[.06,.14,.33,.41],t:'定員10名の、\n少人数制です。'},
+ {r:[.74,.81,.93,.97],t:'デイサービス ひまわり',big:'finale',bg:'finale',html:'<span class="label">デイサービス</span><span class="brand">ひまわり</span>'}
+];
+pa.addEventListener('timeupdate',()=>cardAt(pa,PA_CARDS));
+pb.addEventListener('timeupdate',()=>cardAt(pb,PB_CARDS));
+const UI=[];document.querySelectorAll('header.bar,.sign,#mcap,#heroCta,.dots,nav').forEach(e=>{UI.push([e,e.style.visibility]);e.style.visibility='hidden';});window.__restoreUI=()=>UI.forEach(([e,v])=>{e.style.visibility=v||'';});if(!pa||!pb){window.OPENAUTO=false;return;}root.style.overflow='hidden';const skip=()=>finish();function finish(){if(!window.OPENAUTO)return;window.OPENAUTO=false;try{pa.pause();pb.pause();}catch(e){}hb.style.opacity=0;hbg.style.opacity=0;root.style.overflow='';if(window.__restoreUI)window.__restoreUI();removeEventListener('wheel',skip);removeEventListener('keydown',skip);removeEventListener('touchstart',skip);const total=main.offsetHeight-innerHeight;dp=.214;window.scrollTo(0,main.offsetTop+total*rawFor(.214));render();}pa.addEventListener('ended',()=>{pa.style.opacity=0;pb.style.opacity=1;try{pb.currentTime=0;}catch(e){}const g=pb.play();if(g&&g.catch)g.catch(finish);});pb.addEventListener('ended',finish);window.scrollTo(0,0);pa.style.opacity=1;pb.style.opacity=0;try{pa.currentTime=0;}catch(e){}const g=pa.play();if(g&&g.catch)g.catch(finish);setTimeout(()=>{addEventListener('wheel',skip,{passive:true});addEventListener('keydown',skip);addEventListener('touchstart',skip,{passive:true});},400);setTimeout(()=>{if(window.OPENAUTO&&pa.paused&&pb.paused)finish();},2000);})();addEventListener('resize',render);render();
 
 })();
 </script>
